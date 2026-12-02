@@ -18,10 +18,13 @@ const OUTPUT_PATH = join(OUTPUT_DIR, "entry.txt");
 const MAX_CHARS = 140;
 
 // The gate the bounty seals: one line, 1-140 characters, real text.
+// Characters are counted as code points, the way the sealed scorer
+// counts them.
 function checkLine(line: string, where: string): void {
-  if (line.length < 1 || line.length > MAX_CHARS) {
+  const chars = [...line].length;
+  if (chars < 1 || chars > MAX_CHARS) {
     throw new Error(
-      `${where}: line must be 1-${MAX_CHARS} characters, got ${line.length}`,
+      `${where}: line must be 1-${MAX_CHARS} characters, got ${chars}`,
     );
   }
   if (line.trim().length === 0) {
@@ -42,9 +45,14 @@ function checkLine(line: string, where: string): void {
   if (!line.toLowerCase().includes("air mata")) {
     throw new Error(`${where}: line must keep the tears punchline`);
   }
-  if (!line.startsWith("Tidak")) {
+  if (!line.toLowerCase().includes("asin")) {
     throw new Error(
-      `${where}: line must answer the question directly`,
+      `${where}: line must keep the salty-taste punchline`,
+    );
+  }
+  if (!line.toLowerCase().includes("numpang lewat")) {
+    throw new Error(
+      `${where}: line must keep the passing-through tap-water joke`,
     );
   }
 }
@@ -61,4 +69,4 @@ if (onDisk !== ANSWER) {
   throw new Error("written entry does not match the answer");
 }
 
-console.log(`wrote ${OUTPUT_PATH} (${ANSWER.length} characters)`);
+console.log(`wrote ${OUTPUT_PATH} (${[...ANSWER].length} characters)`);
