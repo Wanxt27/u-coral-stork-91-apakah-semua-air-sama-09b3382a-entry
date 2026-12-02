@@ -9,7 +9,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The answer: direct, witty, with a sharp little twist at the end.
+// The answer: direct and in Indonesian — no, and the reason rides
+// on three waters, each with its own character.
 const ANSWER =
   "Tidak — air keran cuma numpang lewat, air hujan sok misterius, dan air mata satu-satunya yang benar-benar tahu rasanya asin.";
 
@@ -44,6 +45,16 @@ function checkLine(line: string, where: string): void {
   }
   if (!line.toLowerCase().includes("air mata")) {
     throw new Error(`${where}: line must keep the tears punchline`);
+  }
+  if (!line.toLowerCase().includes("sok misterius")) {
+    throw new Error(
+      `${where}: line must keep the mysterious-rainwater joke`,
+    );
+  }
+  if (!line.startsWith("Tidak")) {
+    throw new Error(
+      `${where}: line must answer the question directly`,
+    );
   }
   if (!line.toLowerCase().includes("asin")) {
     throw new Error(
